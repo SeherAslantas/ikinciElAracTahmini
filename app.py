@@ -67,6 +67,7 @@ owner_value = {
 }[owner]
 
 # Tahmin butonu
+# Tahmin butonu
 if st.button("Fiyatı Tahmin Et", type="primary"):
 
     input_data = pd.DataFrame({
@@ -76,11 +77,14 @@ if st.button("Fiyatı Tahmin Et", type="primary"):
         "km_driven": [km_driven]
     })
 
+    # Modelin eğitim sırasında kullandığı sütun sırasını uygula
+    if hasattr(model, "feature_names_in_"):
+        input_data = input_data.reindex(
+            columns=model.feature_names_in_
+        )
+
     prediction = model.predict(input_data)[0]
 
     st.success("Tahmin tamamlandı!")
-
     st.subheader("Tahmini Araç Satış Fiyatı")
     st.markdown(f"## {prediction:,.0f} ₹")
-
-    st.caption("Bu değer makine öğrenmesi modelinin tahminidir; gerçek satış fiyatı farklı olabilir.")
